@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قراءة تعليمية دقيقة: عائلة ليلى</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@700&family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- المتغيرات اللونية (ألوان مبهجة للأطفال) --- */
+        :root {
+            --primary-color: #ff006e; /* فوشيا جذاب للزر الأساسي */
+            --secondary-color: #4CAF50; /* أخضر جميل للتشغيل */
+            --accent-color: #ff9800; /* برتقالي دافئ للحدود */
+            --repeat-color: #7c4dff; /* بنفسجي لزر التكرار */
+            --record-color: #e74c3c; /* أحمر للتسجيل */
+            --bright-red: #e63946; /* لون الخط الأحمر المبرز */
+            --bg-gradient-start: #e0f7fa; /* بداية التدرج الخلفي (أزرق فاتح) */
+            --bg-gradient-end: #ffffff;   /* نهاية التدرج الخلفي (أبيض) */
+        }
+
+        /* --- الإعدادات العامة للصفحة --- */
+        body {
+            margin: 0;
+            padding: 0;
+            direction: rtl; /* اتجاه النص من اليمين لليسار */
+            text-align: center;
+            font-family: 'Noto Naskh Arabic', serif; /* الخط الأساسي للنص القرائي */
+            font-weight: 700; /* تطبيق خط بولد عريض على كامل الصفحة */
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden; /* منع التمرير الأفقي */
+            position: relative;
+        }
+
+        /* --- زينة الألعاب والبالونات على الجوانب للأطفال --- */
+        .side-decoration {
+            position: fixed;
+            top: 0;
+            bottom: 120px; /* تترك مساحة لشريط التحكم السفلي */
+            width: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 38px;
+            z-index: 0; /* خلف المحتوى لتجنب التغطية على الأزرار */
+            user-select: none;
+            pointer-events: auto;
+        }
+
+        .side-right { right: 15px; }
+        .side-left { left: 15px; }
+
+        /* عناصر الزينة المتحركة والتفاعلية */
+        .deco-item {
+            display: inline-block;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            cursor: pointer;
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        /* جعل العناصر تتناوب في بداية الحركة لتبدو طبيعية */
+        .side-decoration div:nth-child(2n) .deco-item { animation-delay: 1s; }
+        .side-decoration div:nth-child(3n) .deco-item { animation-delay: 2s; }
+
+        /* تأثير ممتع عند تمرير الفأرة أو اللمس فوق الألعاب */
+        .deco-item:hover {
+            transform: scale(1.4) rotate(15deg);
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.15));
+        }
+
+        /* حركة الطفو اللطيفة للأعلى والأسفل */
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* --- دعم ذكي للهواتف لكي تظهر الألعاب دون تخريب التصميم --- */
+        @media (max-width: 900px) {
+            .side-decoration {
+                width: 100vw;
+                height: 100vh;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                padding: 10px;
+                box-sizing: border-box;
+                opacity: 0.25; /* جعلها شفافة خفيفة في الهاتف لتكون خلفية مبهجة ولا تغطي النص */
+                pointer-events: none; /* لا تتداخل مع نقرات الأصابع على الأزرار */
+            }
+            .side-decoration div {
+                margin: 15px;
+            }
+            .content-wrapper {
+                width: 95% !important;
+                padding: 20px 10px 150px 10px !important;
+            }
+        }
+
+        /* --- حاوية المحتوى الرئيسية --- */
+        .content-wrapper {
+            flex: 1; /* تأخذ المساحة المتاحة فوق شريط التحكم */
+            width: 80%; /* تقليص العرض قليلاً لترك مساحة مريحة للزينة الجانبية */
+            max-width: 1000px; /* عرض أقصى لراحة العين على الكمبيوتر */
+            margin: 0 auto;
+            padding: 20px 10px 150px 10px; /* حشوة سفلية كافية لشريط التحكم */
+            position: relative; /* ضروري لتموضع يد الإشارة */
+            z-index: 1; /* فوق الزينة الجانبية */
+        }
+
+        /* --- تصميم حاويات السطور (العنوان والفقرات) --- */
+        .line-box, .title-container {
+            display: flex;
+            align-items: center; /* محاذاة العناصر عمودياً */
+            gap: 15px; /* مسافة بين الأزرار والنص */
+            background: rgba(255, 255, 255, 0.95); /* خلفية بيضاء أكثر وضوحاً */
+            padding: 20px;
+            border-radius: 30px; /* حواف دائرية محببة للأطفال */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); /* ظل ناعم */
+            border: 4px dashed var(--accent-color); /* حدود منقطة برتقالية */
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1; /* تحت يد الإشارة */
+        }
+
+        /* تعديلات خاصة بحاوية العنوان لتكون في المنتصف */
+        .title-container {
+            border-color: var(--primary-color); /* لون حدود مختلف للعنوان */
+            justify-content: center; /* توسيط المحتوى أفقياً (الأزرار والنص) */
+        }
+
+        /* --- حاوية النص القرائي --- */
+        .text-container {
+            font-size: clamp(28px, 5.5vw, 48px); /* حجم خط مرن للموبايل والكمبيوتر */
+            line-height: 2; /* مسافة بين الأسطر لسهولة القراءة */
+            color: #2c3e50;
+            flex: 1; /* تأخذ باقي المساحة في السطر */
+            text-align: right; /* محاذاة النص لليمين داخل حاويته */
+            position: relative;
+            font-weight: 700; /* التأكيد على جعل النص عريضاً هنا أيضاً */
+        }
+
+        /* توسيط نص العنوان */
+        .title-container .text-container {
+            text-align: center; /* توسيط النص نفسه داخل حاويته */
+            flex: 0 1 auto; /* لا تتمدد، تأخذ مساحة محتواها فقط */
+        }
+
+        /* --- تصميم أزرار التحكم في السطر --- */
+        .line-controls {
+            display: flex;
+            flex-direction: column; /* الأزرار عمودية بجانب النص */
+            gap: 8px;
+            flex-shrink: 0; /* منع تقلص حجم الأزرار */
+            z-index: 2; /* فوق الحدود المنقطة */
+        }
+
+        /* تنسيق خاص للأزرار في العنوان لتدفق أفقي إذا لزم الأمر */
+        .title-container .line-controls {
+            flex-direction: row; /* الأزرار أفقية في العنوان */
+            margin-left: 20px; /* مسافة بين الأزرار والنص */
+        }
+
+        /* زر دائري عام */
+        .btn-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            color: white;
+            font-size: 20px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .line-play-btn { background: var(--primary-color); }
+        .record-btn { background: #7f8c8d; } /* لون رمادي عند عدم التسجيل */
+        .record-btn.recording { background: var(--record-color); animation: pulse 1.5s infinite; }
+        .student-play-btn { background: var(--secondary-color); display: none; } /* مخفي حتى يتم التسجيل */
+
+        /* زر تبديل التكرار */
+        .repeat-toggle {
+            background: var(--repeat-color);
+            color: white;
+            border: none;
+            width: 48px;
+            height: 32px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 900;
+        }
+        
+        /* --- تنسيق الكلمات الفردية --- */
+        .word { 
+            display: inline-block; 
+            margin: 0 6px; 
+            padding: 2px 12px; 
+            border-radius: 12px; 
+            transition: all 0.2s ease; 
+            position: relative;
+        }
+        
+        /* تأثير الكلمة النشطة (التي تقرأ حالياً) */
+        .word.active { 
+            background-color: rgba(255, 152, 0, 0.06) !important; /* خلفية برتقالية خفيفة جداً */
+            color: var(--bright-red) !important; /* لون الخط أحمر مبهج */
+            transform: scale(1.1); /* تكبير بسيط */
+            font-weight: 700; 
+            border-bottom: none !important; 
+            text-shadow: none !important;
+            z-index: 3; /* فوق الكلمات الأخرى */
+        }
+
+        /* --- تصميم يد الإشارة (الإيموجي) --- */
+        .pointer-hand {
+            position: fixed; /* تموضع ثابت بالنسبة للشاشة */
+            font-size: 45px; /* حجم الإيموجي */
+            line-height: 1;
+            pointer-events: none; /* لا تتدخل مع النقر على العناصر */
+            z-index: 1000; /* فوق كل شيء */
+            opacity: 0; /* مخفية في البداية */
+            /* حركة ناعمة عند تغيير الموضع والظهور */
+            transition: opacity 0.2s ease, left 0.15s ease-out, top 0.15s ease-out;
+        }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        /* --- شريط التحكم السفلي الثابت --- */
+        .controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: white;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            z-index: 100;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.1);
+        }
+
+        /* أزرار التشغيل الرئيسية */
+        button.main-btn {
+            font-family: 'Cairo', sans-serif;
+            font-size: 18px;
+            font-weight: bold; 
+            padding: 10px 25px;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+        }
+        .playBtn { background-color: var(--secondary-color); }
+        .pauseBtn { background-color: var(--accent-color); }
+    </style>
+</head>
+<body>
+
+<!-- الزينة الجانبية اليمنى (بالونات وألعاب منوعة للأطفال) -->
+<div class="side-decoration side-right">
+    <div><span class="deco-item">🎈</span></div>
+    <div><span class="deco-item">🧸</span></div>
+    <div><span class="deco-item">🏎️</span></div>
+    <div><span class="deco-item">🧱</span></div>
+</div>
+
+<!-- الزينة الجانبية اليسرى -->
+<div class="side-decoration side-left">
+    <div><span class="deco-item">🪁</span></div>
+    <div><span class="deco-item">🐎</span></div>
+    <div><span class="deco-item">🧸</span></div>
+    <div><span class="deco-item">🎈</span></div>
+</div>
+
+<div class="content-wrapper" id="main-content"></div>
+
+<div class="controls">
+    <button class="main-btn pauseBtn" onclick="pauseReading()">⏸ إيقاف</button>
+    <button class="main-btn playBtn" onclick="startReading()">▶ قراءة كاملة</button>
+</div>
+
+<audio id="audio"><source src="audio.mp3" type="audio/mpeg"></audio>
+
+<script>
+    // بيانات النص وتوقيت الكلمات (بالثواني)
+    const linesData = [
+        { text: "عَائِلَةُ لَيْلَى", start: 10.10, end: 14.7, isTitle: true },
+        { text: "خَلِيلٌ عُمْرُهُ سِتُّ سَنَواتٍ. أُخْتُهُ لَيْلَى، عُمْرُها ثَلاثُ سَنَواتٍ، أَمَّا عَلِيٌّ فَمَازالَ في عامِهِ الْأَوَّلِ.", start: 14.9, end: 44.0, isTitle: false },
+        { text: "ذاتَ لَيْلَةٍ، قَالَ خَلِيلٌ: يَا لَيْلَى، تَعَالَيْ نَلْعَبْ قَلِيلًا مَعَ عَلِيٍّ، لِيَتَوَقَّفَ عَنِ الْبُكَاءِ.", start: 44.9, end: 64.0, isTitle: false },
+        { text: "قَالَتْ لَيْلَى مُنْزَعِجَةً: هُوَ لَا يَعْرِفُ شَيْئًا إِلَّا الْبُكاءَ.", start: 64.9, end: 78.0, isTitle: false }
+    ];
+
+    // توقيت بداية كل كلمة على حدة
+    const wordTimings = [
+        10.20, 15.0, 17, 19.0, 20, 23, 25, 27, 29, 32, 34, 36, 38, 39, 40, 41, 
+        45, 46, 48, 49, 51, 51.5, 53, 55, 56, 57, 58, 60, 62, 63, 65, 66, 67, 68, 69, 70, 71, 73, 74
+    ];
+
+    const mainContent = document.getElementById("main-content");
+    const audio = document.getElementById("audio");
+    let wordCounter = 0;
+    let stopTime = 999;
+    let isSingleLineMode = false;
+    let currentRepeatCount = 1;
+    let maxRepeat = 1;
+    let currentLineStart = 0;
+    let interval;
+    let mediaRecorder;
+    let audioChunks = [];
+    let pointerHand; // متغير لتخزين عنصر يد الإشارة
+    let currentActiveRecordBtn = null; // تتبع زر التسجيل النشط لقفل الميكروفون برمجياً
+
+    // بناء واجهة المستخدم ديناميكياً
+    function buildUI() {
+        mainContent.innerHTML = "";
+        
+        // إنشاء عنصر يد الإشارة مرة واحدة وإضافته للحاوية الرئيسية
+        pointerHand = document.createElement("div");
+        pointerHand.className = "pointer-hand";
+        pointerHand.innerHTML = "👆"; // الإيموجي المستخدم
+        mainContent.appendChild(pointerHand);
+        
+        linesData.forEach((line) => {
+            // إنشاء حاوية السطر
+            const container = document.createElement("div");
+            container.className = line.isTitle ? "title-container" : "line-box";
+            
+            // منطقة الأزرار
+            const controlsDiv = document.createElement("div");
+            controlsDiv.className = "line-controls";
+            
+            // 1. زر تشغيل السطر
+            const playBtn = document.createElement("button");
+            playBtn.className = "btn-circle line-play-btn";
+            playBtn.innerHTML = "🔊";
+            playBtn.onclick = () => {
+                if (mediaRecorder && mediaRecorder.state === "recording") {
+                    stopActiveRecording();
+                }
+                maxRepeat = parseInt(repeatBtn.dataset.repeat);
+                currentRepeatCount = 1;
+                currentLineStart = line.start;
+                playSingleLine(line.start, line.end);
+            };
+
+            // 2. زر تبديل التكرار (1 أو 2)
+            const repeatBtn = document.createElement("button");
+            repeatBtn.className = "repeat-toggle";
+            repeatBtn.innerText = "1";
+            repeatBtn.dataset.repeat = "1";
+            repeatBtn.onclick = () => {
+                let val = repeatBtn.innerText === "1" ? "2" : "1";
+                repeatBtn.innerText = val;
+                repeatBtn.dataset.repeat = val;
+            };
+
+            // 3. زر تسجيل الطالب
+            const recordBtn = document.createElement("button");
+            recordBtn.className = "btn-circle record-btn";
+            recordBtn.innerHTML = "🎤";
+            
+            // 4. زر سماع تسجيل الطالب
+            const studentPlayBtn = document.createElement("button");
+            studentPlayBtn.className = "btn-circle student-play-btn";
+            studentPlayBtn.innerHTML = "▶";
+
+            let studentAudioUrl; // لتخزين رابط الصوت المسجل لهذا السطر
+
+            // وظيفة التسجيل المحسنة
+            recordBtn.onclick = async () => {
+                if (!mediaRecorder || mediaRecorder.state === "inactive") {
+                    try {
+                        pauseReading();
+
+                        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        mediaRecorder = new MediaRecorder(stream);
+                        audioChunks = [];
+                        currentActiveRecordBtn = recordBtn; // تحديد هذا الزر كمسجل نشط
+
+                        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+                        mediaRecorder.onstop = () => {
+                            const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                            studentAudioUrl = URL.createObjectURL(audioBlob);
+                            studentPlayBtn.style.display = "flex"; // إظهار زر التشغيل
+                        };
+                        mediaRecorder.start();
+                        recordBtn.classList.add("recording");
+                        recordBtn.innerHTML = "⏹"; // تغيير الأيقونة لإيقاف
+                    } catch (err) {
+                        alert("يرجى السماح بالوصول للميكروفون");
+                    }
+                } else {
+                    mediaRecorder.stop();
+                    recordBtn.classList.remove("recording");
+                    recordBtn.innerHTML = "🎤";
+                    currentActiveRecordBtn = null;
+                }
+            };
+
+            studentPlayBtn.onclick = () => {
+                if (studentAudioUrl) {
+                    pauseReading();
+                    if (mediaRecorder && mediaRecorder.state === "recording") {
+                        stopActiveRecording();
+                    }
+                    const playAudio = new Audio(studentAudioUrl);
+                    playAudio.play();
+                }
+            };
+
+            // حاوية النص
+            const textDiv = document.createElement("div");
+            textDiv.className = "text-container";
+
+            if (line.isTitle) {
+                const span = document.createElement("span");
+                span.innerText = line.text;
+                span.className = "word title-word";
+                span.id = "w" + wordCounter++;
+                textDiv.appendChild(span);
+            } else {
+                const words = line.text.split(/\s+/).filter(w => w.trim().length > 0);
+                words.forEach(word => {
+                    const wordSpan = document.createElement("span");
+                    wordSpan.className = "word";
+                    wordSpan.id = "w" + wordCounter++;
+                    wordSpan.innerText = word;
+                    textDiv.appendChild(wordSpan);
+                });
+            }
+
+            // تجميع العناصر
+            controlsDiv.appendChild(playBtn);
+            controlsDiv.appendChild(repeatBtn);
+            controlsDiv.appendChild(recordBtn);
+            controlsDiv.appendChild(studentPlayBtn);
+            container.appendChild(controlsDiv); // الأزرار على اليمين
+            container.appendChild(textDiv);     // النص بجوارها
+            mainContent.appendChild(container);
+        });
+    }
+
+    // إغلاق الميكروفون برمجياً وتعديل واجهة الزر
+    function stopActiveRecording() {
+        if (mediaRecorder && mediaRecorder.state === "recording") {
+            mediaRecorder.stop();
+            if (currentActiveRecordBtn) {
+                currentActiveRecordBtn.classList.remove("recording");
+                currentActiveRecordBtn.innerHTML = "🎤";
+            }
+            currentActiveRecordBtn = null;
+        }
+    }
+
+    // وظيفة لتحريك يد الإشارة أسفل الكلمة الحالية
+    function movePointerToWord(wordElement) {
+        if (!wordElement || !pointerHand) return;
+        
+        const rect = wordElement.getBoundingClientRect();
+        const centerX = rect.left + (rect.width / 2);
+        
+        pointerHand.style.left = `${centerX - 22}px`;
+        pointerHand.style.top = `${rect.bottom + 5}px`;
+    }
+
+    // تحديث الواجهة وتلوين الكلمات بناءً على وقت الصوت
+    function updateUI() {
+        const currentTime = audio.currentTime;
+
+        if (isSingleLineMode && (currentTime >= stopTime || audio.ended)) {
+            if (currentRepeatCount < maxRepeat) {
+                currentRepeatCount++;
+                audio.pause(); audio.currentTime = currentLineStart; audio.play();
+            } else {
+                audio.pause(); clearInterval(interval);
+                if (pointerHand) pointerHand.style.opacity = "0";
+                document.querySelectorAll(".word").forEach(w => w.classList.remove("active"));
+            }
+            return;
+        }
+
+        const allWords = document.querySelectorAll(".word");
+        let activeIndex = -1;
+
+        for (let i = 0; i < wordTimings.length; i++) {
+            if (currentTime >= wordTimings[i]) {
+                if (isSingleLineMode && wordTimings[i] < currentLineStart - 0.2) continue;
+                activeIndex = i;
+            } else { break; }
+        }
+        
+        allWords.forEach((w, index) => {
+            if (index === activeIndex) {
+                w.classList.add("active");
+                if (pointerHand) {
+                    pointerHand.style.opacity = "1";
+                    movePointerToWord(w);
+                }
+            } else {
+                w.classList.remove("active");
+            }
+        });
+        
+        if (activeIndex === -1 && pointerHand) {
+            pointerHand.style.opacity = "0";
+        }
+    }
+
+    // القراءة الكاملة
+    function startReading() {
+        if (mediaRecorder && mediaRecorder.state === "recording") {
+            stopActiveRecording();
+        }
+        isSingleLineMode = false;
+        audio.play().catch(e => console.log("الصوت غير موجود"));
+        if (pointerHand) pointerHand.style.opacity = "1";
+        clearInterval(interval);
+        interval = setInterval(updateUI, 50);
+    }
+
+    // قراءة سطر واحد مع تكرار محتمل
+    function playSingleLine(start, end) {
+        isSingleLineMode = true;
+        stopTime = end;
+        audio.currentTime = start;
+        audio.play().catch(e => console.log("الصوت غير موجود"));
+        if (pointerHand) pointerHand.style.opacity = "1";
+        clearInterval(interval);
+        interval = setInterval(updateUI, 50);
+    }
+
+    // إيقاف مؤقت
+    function pauseReading() { 
+        audio.pause(); 
+        if (pointerHand) pointerHand.style.opacity = "0";
+        clearInterval(interval); 
+    }
+
+    window.onload = buildUI;
+    
+    window.onresize = () => {
+        const activeWord = document.querySelector(".word.active");
+        if (activeWord) movePointerToWord(activeWord);
+    };
+</script>
+</body>
+</html>
